@@ -10,14 +10,8 @@ class Jasa{
     
     use Produk;
     
-    public function payment($tipe) {
-
-        return match($tipe) {
-            "virtual" => "Virtual Account",
-            "qris" => "QRIS",
-            default => "hanya menerima pembayaran melalui Virtual Account dan QRIS",
-        };
-        
+    public function payment(Payment $payment) {
+        return $payment->pay();
     }
 
 }

@@ -62,4 +62,8 @@ trait Produk {
         return $this-> HargaProduk + ($this->HargaProduk * self::PAJAK);
     }
 
-}       
+}
+
+class Barang {
+    use Produk;
+}

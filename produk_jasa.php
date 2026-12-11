@@ -1,8 +1,11 @@
 <?php
-Require('./Jasa.php');
+require_once('./Jasa.php');
+require_once('./VirtualAccount.php');
+require_once('./Qris.php');
 
 Use PBO\MarketPlace\Jasa;
-
+use PBO\MarketPlace\VirtualAccount;
+use PBO\MarketPlace\Qris;
 $produk1 = new Jasa();
 
 $produk1->setKodeProduk('P001')
@@ -22,5 +25,7 @@ echo "Total pajak:" . number_format($produk1->pajak(), 2, ',', '.') ."%"."<br>";
 echo "Total Harga: Rp " . number_format($produk1->total(), 0, ',', '.') . "<br>";
 
 
-echo "Metode Pembayaran: " . $produk1->payment("virtual") . "<br>";
+
+echo "Metode Pembayaran: " . $produk1->payment(new Qris()) . "<br>";
+echo "Metode Pembayaran: " . $produk1->payment(new VirtualAccount()) . "<br>";
 ?>
